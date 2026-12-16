@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://bmb4us7rekfud"]
+
+[ext_resource type="Script" uid="uid://ckx55wencve8e" path="res://Scripts/Main.gd" id="1_8r2as"]
+[ext_resource type="Script" uid="uid://by22oo1w3pony" path="res://Scripts/adventure_area.gd" id="1_luidn"]
+[ext_resource type="Script" uid="uid://d3h34648fbdwd" path="res://Scripts/debug.gd" id="4_8r2as"]
+[ext_resource type="Script" uid="uid://ctse16ib3rqa0" path="res://Scripts/ContactPhase.gd" id="4_bvich"]
+
+[node name="Main" type="Node2D" unique_id=696931624]
+script = ExtResource("1_8r2as")
+
+[node name="Adventure Area" type="Node2D" parent="." unique_id=1162385931]
+script = ExtResource("1_luidn")
+
+[node name="Top" type="Node2D" parent="Adventure Area" unique_id=2138242978]
+position = Vector2(286, 116)
+
+[node name="Left" type="Node2D" parent="Adventure Area/Top" unique_id=1004951663]
+
+[node name="Bottom" type="Node2D" parent="Adventure Area" unique_id=2134577062]
+position = Vector2(289, 337)
+
+[node name="Left" type="Node2D" parent="Adventure Area/Bottom" unique_id=2019929198]
+
+[node name="ContactPhase" type="Node2D" parent="." unique_id=690256117]
+script = ExtResource("4_bvich")
+
+[node name="DEBUG" type="Node2D" parent="." unique_id=1811653849]
+script = ExtResource("4_8r2as")
+
+[node name="Turn" type="TextEdit" parent="DEBUG" unique_id=1644300701]
+offset_left = 939.0
+offset_top = 3.0
+offset_right = 1145.0
+offset_bottom = 99.0
+
+[node name="Attacking Player" type="TextEdit" parent="DEBUG" unique_id=265544424]
+offset_left = 939.0
+offset_top = 99.0
+offset_right = 1145.0
+offset_bottom = 195.0

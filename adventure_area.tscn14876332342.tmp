@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://bmb4us7rekfud"]
+
+[ext_resource type="Script" uid="uid://ctse16ib3rqa0" path="res://Scripts/ContactPhase.gd" id="1_mfgvc"]
+[ext_resource type="Script" uid="uid://b7e8wjtqens1d" path="res://Scripts/Card_Text.gd" id="2_be5n4"]
+[ext_resource type="Script" uid="uid://byslbcxixpskc" path="res://Scripts/Card.gd" id="2_tw567"]
+
+[sub_resource type="Animation" id="Animation_mfgvc"]
+resource_name = "Contact"
+length = 1.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Adventure Area/Bottom/Left/Card/Visual:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.02, 0.23333329, 0.42333317, 0.46666667, 0.53333336, 0.7, 1.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(1, 55), Vector2(-6.5863132e-06, -56.000004), Vector2(-19.000004, -54.000004), Vector2(7.0000057, -56.000004), Vector2(-4.0000134, -53.999985), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_tw567"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Adventure Area/Bottom/Left/Card/Visual:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_be5n4"]
+_data = {
+&"Left Contact": SubResource("Animation_mfgvc"),
+&"RESET": SubResource("Animation_tw567")
+}
+
+[node name="Main" type="Node2D" unique_id=696931624]
+
+[node name="Adventure Area" type="Node2D" parent="." unique_id=1162385931]
+
+[node name="Top" type="Node2D" parent="Adventure Area" unique_id=2138242978]
+position = Vector2(286, 116)
+
+[node name="Left" type="Node2D" parent="Adventure Area/Top" unique_id=1004951663]
+
+[node name="Card" type="Node2D" parent="Adventure Area/Top/Left" unique_id=1857047054]
+script = ExtResource("2_tw567")
+
+[node name="Visual" type="ColorRect" parent="Adventure Area/Top/Left/Card" unique_id=1390000874]
+offset_right = 135.0
+offset_bottom = 165.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Card Text" type="TextEdit" parent="Adventure Area/Top/Left/Card/Visual" unique_id=1280427590]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 127.0
+offset_right = 134.0
+offset_bottom = 164.0
+text = "0"
+script = ExtResource("2_be5n4")
+
+[node name="Bottom" type="Node2D" parent="Adventure Area" unique_id=2134577062]
+position = Vector2(289, 337)
+
+[node name="Left" type="Node2D" parent="Adventure Area/Bottom" unique_id=2019929198]
+
+[node name="Card" type="Node2D" parent="Adventure Area/Bottom/Left" unique_id=1135937823]
+script = ExtResource("2_tw567")
+
+[node name="Visual" type="ColorRect" parent="Adventure Area/Bottom/Left/Card" unique_id=168420374]
+offset_right = 135.0
+offset_bottom = 165.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Card Text" type="TextEdit" parent="Adventure Area/Bottom/Left/Card/Visual" unique_id=815624210]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 127.0
+offset_right = 134.0
+offset_bottom = 164.0
+text = "0"
+script = ExtResource("2_be5n4")
+
+[node name="ContactPhase" type="Node2D" parent="." unique_id=690256117]
+script = ExtResource("1_mfgvc")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1110445419]
+libraries/ = SubResource("AnimationLibrary_be5n4")
