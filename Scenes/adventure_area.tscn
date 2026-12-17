@@ -38,3 +38,8 @@ offset_left = 939.0
 offset_top = 99.0
 offset_right = 1145.0
 offset_bottom = 195.0
+
+[node name="Hand" type="Node2D" parent="." unique_id=274834237]
+
+[node name="Bottom" type="Node2D" parent="Hand" unique_id=1032688385]
+position = Vector2(0, 461)
