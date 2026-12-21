@@ -2,8 +2,13 @@
 
 [ext_resource type="Script" uid="uid://ckx55wencve8e" path="res://Scripts/Main.gd" id="1_8r2as"]
 [ext_resource type="Script" uid="uid://by22oo1w3pony" path="res://Scripts/adventure_area.gd" id="1_luidn"]
+[ext_resource type="Texture2D" uid="uid://v2r6ih7dtvye" path="res://Sprites/Captura de pantalla 2026-12-21 170735.png" id="3_bvich"]
 [ext_resource type="Script" uid="uid://d3h34648fbdwd" path="res://Scripts/debug.gd" id="4_8r2as"]
 [ext_resource type="Script" uid="uid://ctse16ib3rqa0" path="res://Scripts/ContactPhase.gd" id="4_bvich"]
+[ext_resource type="Script" uid="uid://bsfgm8lu7lggg" path="res://Scripts/deck.gd" id="7_bvich"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s1aag"]
+size = Vector2(205, 263)
 
 [node name="Main" type="Node2D" unique_id=696931624]
 script = ExtResource("1_8r2as")
@@ -12,14 +17,27 @@ script = ExtResource("1_8r2as")
 script = ExtResource("1_luidn")
 
 [node name="Top" type="Node2D" parent="Adventure Area" unique_id=2138242978]
-position = Vector2(286, 116)
+position = Vector2(289, 30)
 
 [node name="Left" type="Node2D" parent="Adventure Area/Top" unique_id=1004951663]
+
+[node name="Playmat" type="Sprite2D" parent="Adventure Area/Top" unique_id=9677790]
+z_index = -1
+position = Vector2(370, -159)
+rotation = 3.1415927
+scale = Vector2(1.9793926, 1.9793926)
+texture = ExtResource("3_bvich")
 
 [node name="Bottom" type="Node2D" parent="Adventure Area" unique_id=2134577062]
 position = Vector2(289, 337)
 
 [node name="Left" type="Node2D" parent="Adventure Area/Bottom" unique_id=2019929198]
+
+[node name="Playmat" type="Sprite2D" parent="Adventure Area/Bottom" unique_id=892407867]
+z_index = -1
+position = Vector2(370.00006, 430)
+scale = Vector2(1.9793926, 1.9793926)
+texture = ExtResource("3_bvich")
 
 [node name="ContactPhase" type="Node2D" parent="." unique_id=690256117]
 script = ExtResource("4_bvich")
@@ -41,5 +59,45 @@ offset_bottom = 195.0
 
 [node name="Hand" type="Node2D" parent="." unique_id=274834237]
 
+[node name="Top" type="Node2D" parent="Hand" unique_id=713621890]
+
 [node name="Bottom" type="Node2D" parent="Hand" unique_id=1032688385]
 position = Vector2(0, 461)
+
+[node name="Scene Deck" type="Node2D" parent="Hand/Bottom" unique_id=1672341622]
+position = Vector2(-73, 199)
+
+[node name="ColorRect" type="ColorRect" parent="Hand/Bottom/Scene Deck" unique_id=1529803841]
+offset_right = 202.0
+offset_bottom = 266.0
+color = Color(0.909375, 0.33431998, 0.74641836, 1)
+
+[node name="Area2D" type="Area2D" parent="Hand/Bottom/Scene Deck" unique_id=1504817530]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hand/Bottom/Scene Deck/Area2D" unique_id=2134553859]
+position = Vector2(102.5, 131.5)
+shape = SubResource("RectangleShape2D_s1aag")
+
+[node name="Main Deck" type="Node2D" parent="Hand/Bottom" unique_id=2015212578]
+position = Vector2(1203, 195)
+script = ExtResource("7_bvich")
+
+[node name="ColorRect" type="ColorRect" parent="Hand/Bottom/Main Deck" unique_id=152566932]
+offset_right = 202.0
+offset_bottom = 266.0
+color = Color(0.909375, 0.33431998, 0.74641836, 1)
+
+[node name="Area2D" type="Area2D" parent="Hand/Bottom/Main Deck" unique_id=417295120]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hand/Bottom/Main Deck/Area2D" unique_id=442301656]
+position = Vector2(102.5, 131.5)
+shape = SubResource("RectangleShape2D_s1aag")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=415120519]
+position = Vector2(649, 324)
+zoom = Vector2(0.5, 0.5)
+limit_left = -158
+limit_top = -590
+limit_right = 1483
+limit_bottom = 1216

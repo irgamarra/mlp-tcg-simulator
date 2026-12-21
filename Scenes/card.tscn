@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://gurdpu0fu0yk"]
 
-[ext_resource type="Script" uid="uid://byslbcxixpskc" path="res://Scripts/Card.gd" id="1_wf8id"]
-[ext_resource type="Script" uid="uid://b7e8wjtqens1d" path="res://Scripts/Card_Text.gd" id="2_brehn"]
+[ext_resource type="Script" uid="uid://byslbcxixpskc" path="res://Scripts/Card/Card.gd" id="1_wf8id"]
+[ext_resource type="Script" uid="uid://b7e8wjtqens1d" path="res://Scripts/Card/Power.gd" id="2_brehn"]
 
 [sub_resource type="Animation" id="Animation_tw567"]
 length = 0.8666667
@@ -23,6 +23,9 @@ _data = {
 &"Contact": SubResource("Animation_tw567")
 }
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wf8id"]
+size = Vector2(202, 265)
+
 [node name="Card" type="Node2D" unique_id=564783864]
 script = ExtResource("1_wf8id")
 
@@ -30,15 +33,26 @@ script = ExtResource("1_wf8id")
 libraries/ = SubResource("AnimationLibrary_wf8id")
 
 [node name="Visual" type="ColorRect" parent="." unique_id=553124974]
-offset_right = 135.0
-offset_bottom = 165.0
-metadata/_edit_use_anchors_ = true
+offset_right = 202.0
+offset_bottom = 267.0
 
-[node name="Card Text" type="TextEdit" parent="Visual" unique_id=756400965]
+[node name="Power" type="TextEdit" parent="Visual" unique_id=756400965]
 layout_mode = 0
-offset_left = 100.0
-offset_top = 127.0
-offset_right = 134.0
-offset_bottom = 164.0
+offset_left = 142.0
+offset_top = 207.0
+offset_right = 204.0
+offset_bottom = 262.0
 text = "0"
 script = ExtResource("2_brehn")
+
+[node name="Harmony" type="TextEdit" parent="Visual" unique_id=733930025]
+layout_mode = 0
+offset_right = 55.0
+offset_bottom = 68.0
+text = "1"
+
+[node name="Area2D" type="Area2D" parent="." unique_id=2085057728]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1167683694]
+position = Vector2(102, 133.5)
+shape = SubResource("RectangleShape2D_wf8id")

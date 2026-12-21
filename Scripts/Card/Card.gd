@@ -11,4 +11,4 @@ func _ready() -> void:
 
 func set_power(new_power) -> void:
 	self.power = new_power
-	get_node("Visual/Card Text").set_text(str(self.power))
+	get_node("Visual/Power").set_text(str(self.power))
