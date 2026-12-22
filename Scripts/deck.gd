@@ -1,8 +1,7 @@
 extends Node2D
 
-var player_deck = ["b1-c1","b1-c2"]
+var player_deck = [	"bp01-c003","bp01-u002","BP02-U02","SD01A-C002","SD01A-C001","SD01-C001"]
 var card_database_reference
-const CARD_SCENE_PATH = "res://Scenes/card.tscn"
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -16,15 +15,9 @@ func draw_card(number_of_cards):
 	for n in number_of_cards:
 		var card_drawn = player_deck[0]
 		player_deck.erase(card_drawn)
-		new_card(card_drawn)
+		var new_card = $"..".new_card(card_drawn)
+		$"../Hand".add_child(new_card)
+		$"../Hand".add_card_to_hand(new_card)
 		if player_deck.size() == 0:
 			$".".visible = false
 			break
-
-func new_card(card):
-	var card_scene = preload(CARD_SCENE_PATH)
-	var new_card = card_scene.instantiate()
-	var texture = load('res://Sprites/Cards/'+card+'.png')
-	new_card.get_node("Visual").texture = texture
-	$"../Hand".add_child(new_card)
-	$"../Hand".add_card_to_hand(new_card)

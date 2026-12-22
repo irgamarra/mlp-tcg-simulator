@@ -1,8 +1,7 @@
 [gd_scene format=3 uid="uid://gurdpu0fu0yk"]
 
 [ext_resource type="Script" uid="uid://byslbcxixpskc" path="res://Scripts/Card/Card.gd" id="1_wf8id"]
-[ext_resource type="Script" uid="uid://b7e8wjtqens1d" path="res://Scripts/Card/Power.gd" id="2_brehn"]
-[ext_resource type="Texture2D" uid="uid://brlfivlymk6nn" path="res://Sprites/Cards/b1-c1.png" id="2_eumee"]
+[ext_resource type="Texture2D" path="res://Sprites/Cards/b1-c1.png" id="2_eumee"]
 
 [sub_resource type="Animation" id="Animation_tw567"]
 length = 0.6
@@ -54,25 +53,29 @@ position = Vector2(95.500015, 133.47934)
 scale = Vector2(0.30528057, 0.30528063)
 texture = ExtResource("2_eumee")
 
-[node name="Harmony" type="TextEdit" parent="Visual" unique_id=733930025]
-offset_left = -286.62164
-offset_top = -414.30515
-offset_right = -152.31897
-offset_bottom = -250.52141
-theme_override_font_sizes/font_size = 100
-text = "1"
-
-[node name="Power" type="TextEdit" parent="Visual" unique_id=756400965]
-offset_left = 181.79996
-offset_top = 283.41357
-offset_right = 280.0702
-offset_bottom = 404.61353
-theme_override_font_sizes/font_size = 100
+[node name="Power" type="RichTextLabel" parent="Visual" unique_id=467196371]
+offset_left = 152.31888
+offset_top = 280.13785
+offset_right = 296.44858
+offset_bottom = 420.99185
+tooltip_text = "0"
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 100
 text = "0"
-script = ExtResource("2_brehn")
+horizontal_alignment = 1
+
+[node name="Harmony" type="RichTextLabel" parent="Visual" unique_id=1110997522]
+offset_left = -312.82703
+offset_top = -437.23486
+offset_right = -168.69733
+offset_bottom = -296.38086
+tooltip_text = "0"
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 100
+text = "0"
+horizontal_alignment = 1
 
 [node name="Area2D" type="Area2D" parent="." unique_id=2085057728]
-visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1167683694]
 position = Vector2(102, 133.5)
