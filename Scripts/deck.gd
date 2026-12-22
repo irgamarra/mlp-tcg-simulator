@@ -27,3 +27,4 @@ func new_card(card):
 	var texture = load('res://Sprites/Cards/'+card+'.png')
 	new_card.get_node("Visual").texture = texture
 	$"../Hand".add_child(new_card)
+	$"../Hand".add_card_to_hand(new_card)

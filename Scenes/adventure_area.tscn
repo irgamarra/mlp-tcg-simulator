@@ -61,16 +61,16 @@ offset_right = 1145.0
 offset_bottom = 195.0
 
 [node name="Hand" type="Node2D" parent="." unique_id=274834237]
-position = Vector2(411, 781)
+position = Vector2(280, 781)
 script = ExtResource("6_bvich")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=415120519]
 position = Vector2(649, 324)
-zoom = Vector2(0.5, 0.5)
+zoom = Vector2(0.85, 0.85)
 limit_left = -158
-limit_top = -590
+limit_top = -311
 limit_right = 1483
-limit_bottom = 1216
+limit_bottom = 948
 
 [node name="Main Deck" type="Node2D" parent="." unique_id=265023958]
 position = Vector2(1194, 651)
