@@ -8,7 +8,12 @@ var card_database_reference
 func _ready() -> void:
 	turn = 1
 	card_database_reference = preload("res://Scripts/CardDatabase.gd")
-	pass # Replace with function body.
+	
+	var card_top = new_card("BP02-U02")
+	var card_bottom = new_card("SD01C-C002")
+	
+	$"Adventure Area/Top/Left".add_child(card_top)
+	$"Adventure Area/Bottom/Left".add_child(card_bottom)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

@@ -9,6 +9,9 @@ var original_pos = null
 var original_scale = null
 var mouse_offset := Vector2.ZERO
 
+func _ready() -> void:
+	power = int($Visual/Power.text)
+
 func _process(_delta: float) -> void:
 	if moving:
 		position = get_global_mouse_position() + mouse_offset

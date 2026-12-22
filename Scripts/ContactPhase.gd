@@ -9,7 +9,7 @@ var adventure_area : Node2D
 func _ready():
 	#TODO: To not be a button... maybe?
 	main = get_node("/root/Main")
-	adventure_area = main.get_node("Adventure Area")
+	adventure_area = $"../Adventure Area"
 	
 	var button = Button.new()
 	button.text = "Contact Phase"
