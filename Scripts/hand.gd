@@ -17,7 +17,8 @@ func update_hand_positions():
 	for i in range(player_hand.size()):
 		var new_position = calculate_card_position(i)
 		var card = player_hand[i]
-		animate_card_to_position(card, new_position)
+		card.position = new_position
+		#animate_card_to_position(card, new_position)
 		
 func calculate_card_position(index):
 	var total_width = (player_hand.size() -1) * CARD_WIDTH

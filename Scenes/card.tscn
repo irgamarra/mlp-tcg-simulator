@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://gurdpu0fu0yk"]
 
 [ext_resource type="Script" uid="uid://byslbcxixpskc" path="res://Scripts/Card/Card.gd" id="1_wf8id"]
-[ext_resource type="Texture2D" path="res://Sprites/Cards/b1-c1.png" id="2_eumee"]
+[ext_resource type="Texture2D" uid="uid://c21xvvd0hlkkf" path="res://Sprites/Cards/BP02-C02.webp" id="2_wf8id"]
 
 [sub_resource type="Animation" id="Animation_tw567"]
 length = 0.6
@@ -40,7 +40,7 @@ _data = {
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wf8id"]
-size = Vector2(202, 265)
+size = Vector2(188, 265)
 
 [node name="Card" type="Node2D" unique_id=564783864]
 script = ExtResource("1_wf8id")
@@ -48,35 +48,52 @@ script = ExtResource("1_wf8id")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1655689026]
 libraries/ = SubResource("AnimationLibrary_wf8id")
 
-[node name="Visual" type="Sprite2D" parent="." unique_id=15629379]
-position = Vector2(95.500015, 133.47934)
-scale = Vector2(0.30528057, 0.30528063)
-texture = ExtResource("2_eumee")
-
-[node name="Power" type="RichTextLabel" parent="Visual" unique_id=467196371]
-offset_left = 152.31888
-offset_top = 280.13785
-offset_right = 296.44858
-offset_bottom = 420.99185
-tooltip_text = "0"
-theme_override_colors/default_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/normal_font_size = 100
-text = "0"
-horizontal_alignment = 1
-
-[node name="Harmony" type="RichTextLabel" parent="Visual" unique_id=1110997522]
-offset_left = -312.82703
-offset_top = -437.23486
-offset_right = -168.69733
-offset_bottom = -296.38086
-tooltip_text = "0"
-theme_override_colors/default_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/normal_font_size = 100
-text = "0"
-horizontal_alignment = 1
-
 [node name="Area2D" type="Area2D" parent="." unique_id=2085057728]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1167683694]
-position = Vector2(102, 133.5)
+position = Vector2(95, 133.5)
 shape = SubResource("RectangleShape2D_wf8id")
+
+[node name="Visual" type="Sprite2D" parent="." unique_id=15629379]
+position = Vector2(95.500015, 133.47934)
+scale = Vector2(0.41777775, 0.41777784)
+texture = ExtResource("2_wf8id")
+
+[node name="Harmony_Background" type="ColorRect" parent="Visual" unique_id=432839917]
+offset_left = -213.03194
+offset_top = -309.20316
+offset_right = -146.01065
+offset_bottom = -230.2138
+
+[node name="Power_Background" type="ColorRect" parent="Visual" unique_id=1508501506]
+offset_left = 150.79787
+offset_top = 246.11594
+offset_right = 190.79787
+offset_bottom = 286.11594
+color = Color(1, 1, 0.99607843, 1)
+
+[node name="Power" type="RichTextLabel" parent="Visual" unique_id=467196371]
+offset_left = 102.925545
+offset_top = 212.60529
+offset_right = 227.39362
+offset_bottom = 317.92444
+tooltip_text = "0"
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 73
+text = "0"
+horizontal_alignment = 1
+
+[node name="Harmony" type="RichTextLabel" parent="Visual" unique_id=160360408]
+offset_left = -241.75533
+offset_top = -342.71378
+offset_right = -112.499985
+offset_bottom = -199.09677
+tooltip_text = "0"
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 100
+text = "0"
+horizontal_alignment = 1
+
+[connection signal="input_event" from="Area2D" to="." method="_on_area_2d_input_event"]
+[connection signal="mouse_entered" from="Area2D" to="." method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="Area2D" to="." method="_on_area_2d_mouse_exited"]

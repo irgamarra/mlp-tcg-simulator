@@ -46,6 +46,7 @@ texture = ExtResource("3_bvich")
 script = ExtResource("4_bvich")
 
 [node name="DEBUG" type="Node2D" parent="." unique_id=1811653849]
+visible = false
 script = ExtResource("4_8r2as")
 
 [node name="Turn" type="TextEdit" parent="DEBUG" unique_id=1644300701]
