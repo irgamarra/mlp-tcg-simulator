@@ -8,6 +8,9 @@
 [ext_resource type="Script" uid="uid://dm5rvu7jg3yis" path="res://Scripts/hand.gd" id="6_bvich"]
 [ext_resource type="Script" uid="uid://bsfgm8lu7lggg" path="res://Scripts/deck.gd" id="7_bvich"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bvich"]
+size = Vector2(207, 268)
+
 [sub_resource type="CanvasTexture" id="CanvasTexture_t0f46"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_s1aag"]
@@ -22,8 +25,6 @@ script = ExtResource("1_luidn")
 [node name="Top" type="Node2D" parent="Adventure Area" unique_id=2138242978]
 position = Vector2(289, 30)
 
-[node name="Left" type="Node2D" parent="Adventure Area/Top" unique_id=1004951663]
-
 [node name="Playmat" type="Sprite2D" parent="Adventure Area/Top" unique_id=9677790]
 z_index = -1
 position = Vector2(370, -159)
@@ -31,16 +32,68 @@ rotation = 3.1415927
 scale = Vector2(1.9793926, 1.9793926)
 texture = ExtResource("3_bvich")
 
+[node name="Left" type="Node2D" parent="Adventure Area/Top" unique_id=479512450]
+position = Vector2(112, 133)
+
+[node name="Area2D" type="Area2D" parent="Adventure Area/Top/Left" unique_id=242552437]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Adventure Area/Top/Left/Area2D" unique_id=1444239534]
+position = Vector2(-1, -3)
+shape = SubResource("RectangleShape2D_bvich")
+
+[node name="Middle" type="Node2D" parent="Adventure Area/Top" unique_id=1928241905]
+position = Vector2(371, 133)
+
+[node name="Area2D" type="Area2D" parent="Adventure Area/Top/Middle" unique_id=1978589622]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Adventure Area/Top/Middle/Area2D" unique_id=943090297]
+position = Vector2(-1, -3)
+shape = SubResource("RectangleShape2D_bvich")
+
+[node name="Right" type="Node2D" parent="Adventure Area/Top" unique_id=892528785]
+position = Vector2(637, 133)
+
+[node name="Area2D" type="Area2D" parent="Adventure Area/Top/Right" unique_id=1374010993]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Adventure Area/Top/Right/Area2D" unique_id=1573852737]
+position = Vector2(-1, -3)
+shape = SubResource("RectangleShape2D_bvich")
+
 [node name="Bottom" type="Node2D" parent="Adventure Area" unique_id=2134577062]
 position = Vector2(289, 337)
-
-[node name="Left" type="Node2D" parent="Adventure Area/Bottom" unique_id=2019929198]
 
 [node name="Playmat" type="Sprite2D" parent="Adventure Area/Bottom" unique_id=892407867]
 z_index = -1
 position = Vector2(370.00006, 430)
 scale = Vector2(1.9793926, 1.9793926)
 texture = ExtResource("3_bvich")
+
+[node name="Left" type="Node2D" parent="Adventure Area/Bottom" unique_id=1860190750]
+position = Vector2(112, 133)
+
+[node name="Area2D" type="Area2D" parent="Adventure Area/Bottom/Left" unique_id=685280736]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Adventure Area/Bottom/Left/Area2D" unique_id=2135791715]
+position = Vector2(-1, -3)
+shape = SubResource("RectangleShape2D_bvich")
+
+[node name="Middle" type="Node2D" parent="Adventure Area/Bottom" unique_id=1666528874]
+position = Vector2(371, 133)
+
+[node name="Area2D" type="Area2D" parent="Adventure Area/Bottom/Middle" unique_id=1555010784]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Adventure Area/Bottom/Middle/Area2D" unique_id=1287605470]
+position = Vector2(-1, -3)
+shape = SubResource("RectangleShape2D_bvich")
+
+[node name="Right" type="Node2D" parent="Adventure Area/Bottom" unique_id=1103585367]
+position = Vector2(637, 133)
+
+[node name="Area2D" type="Area2D" parent="Adventure Area/Bottom/Right" unique_id=172361003]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Adventure Area/Bottom/Right/Area2D" unique_id=2013559976]
+position = Vector2(-1, -3)
+shape = SubResource("RectangleShape2D_bvich")
 
 [node name="ContactPhase" type="Node2D" parent="." unique_id=690256117]
 script = ExtResource("4_bvich")
@@ -62,7 +115,7 @@ offset_right = 1145.0
 offset_bottom = 195.0
 
 [node name="Hand" type="Node2D" parent="." unique_id=274834237]
-position = Vector2(280, 781)
+position = Vector2(205, 930)
 script = ExtResource("6_bvich")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=415120519]
