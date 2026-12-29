@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://bmb4us7rekfud"]
+
+[ext_resource type="Script" uid="uid://ckx55wencve8e" path="res://Scripts/Main.gd" id="1_ek1d2"]
+[ext_resource type="PackedScene" uid="uid://bmh7kiybcpeb7" path="res://Scenes/player.tscn" id="2_r5y0w"]
+[ext_resource type="Script" uid="uid://by22oo1w3pony" path="res://Scripts/adventure_area.gd" id="3_q86eb"]
+[ext_resource type="PackedScene" uid="uid://cew0ikjpu5e16" path="res://Scenes/Adventure area/adventure_area_row.tscn" id="4_4cgsu"]
+[ext_resource type="Script" uid="uid://ctse16ib3rqa0" path="res://Scripts/ContactPhase.gd" id="5_i0j1v"]
+[ext_resource type="Texture2D" uid="uid://v2r6ih7dtvye" path="res://Sprites/Captura de pantalla 2026-12-21 170735.png" id="5_r5y0w"]
+[ext_resource type="Script" uid="uid://d3h34648fbdwd" path="res://Scripts/debug.gd" id="6_p1k4u"]
+
+[node name="Main" type="Node2D" unique_id=696931624]
+script = ExtResource("1_ek1d2")
+
+[node name="Player2" parent="." unique_id=1709495938 instance=ExtResource("2_r5y0w")]
+position = Vector2(1322, 636)
+rotation = 3.1415927
+
+[node name="Adventure Area" type="Node2D" parent="." unique_id=1162385931]
+position = Vector2(297, 43)
+script = ExtResource("3_q86eb")
+
+[node name="Top" parent="Adventure Area" unique_id=144995632 instance=ExtResource("4_4cgsu")]
+
+[node name="Playmat2" type="Sprite2D" parent="Adventure Area/Top" unique_id=2012588933]
+z_index = -1
+position = Vector2(370, -159)
+rotation = 3.1415927
+scale = Vector2(1.9793926, 1.9793926)
+texture = ExtResource("5_r5y0w")
+
+[node name="Bottom" parent="Adventure Area" unique_id=1409347083 instance=ExtResource("4_4cgsu")]
+position = Vector2(3, 310)
+
+[node name="Playmat2" type="Sprite2D" parent="Adventure Area/Bottom" unique_id=15108072]
+z_index = -1
+position = Vector2(364, 435.99994)
+scale = Vector2(1.9793926, 1.9793926)
+texture = ExtResource("5_r5y0w")
+
+[node name="ContactPhase" type="Node2D" parent="." unique_id=690256117]
+script = ExtResource("5_i0j1v")
+
+[node name="DEBUG" type="Node2D" parent="." unique_id=1811653849]
+visible = false
+script = ExtResource("6_p1k4u")
+
+[node name="Turn" type="TextEdit" parent="DEBUG" unique_id=1644300701]
+offset_left = 939.0
+offset_top = 3.0
+offset_right = 1145.0
+offset_bottom = 99.0
+
+[node name="Attacking Player" type="TextEdit" parent="DEBUG" unique_id=265544424]
+offset_left = 939.0
+offset_top = 99.0
+offset_right = 1145.0
+offset_bottom = 195.0
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=415120519]
+position = Vector2(649, 324)
+zoom = Vector2(0.85, 0.85)
+limit_left = -158
+limit_top = -311
+limit_right = 1483
+limit_bottom = 948
+
+[node name="Player1" parent="." unique_id=957618126 instance=ExtResource("2_r5y0w")]

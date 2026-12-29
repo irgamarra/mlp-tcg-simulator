@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://bmh7kiybcpeb7"]
+
+[ext_resource type="Script" uid="uid://dm5rvu7jg3yis" path="res://Scripts/hand.gd" id="1_cvnsp"]
+[ext_resource type="Script" uid="uid://bsfgm8lu7lggg" path="res://Scripts/deck.gd" id="2_6t5aa"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_t0f46"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s1aag"]
+size = Vector2(205, 263)
+
+[node name="Player1" type="Node2D" unique_id=1709495938]
+
+[node name="Hand" type="Node2D" parent="." unique_id=2106138208]
+position = Vector2(205, 930)
+script = ExtResource("1_cvnsp")
+
+[node name="Scene Deck" type="Node2D" parent="." unique_id=1803182655]
+position = Vector2(-82, 660)
+script = ExtResource("2_6t5aa")
+
+[node name="Sprite2D" type="Sprite2D" parent="Scene Deck" unique_id=1500067010]
+position = Vector2(101.75, 127.75)
+scale = Vector2(204.5, 256.5)
+texture = SubResource("CanvasTexture_t0f46")
+
+[node name="Area2D" type="Area2D" parent="Scene Deck" unique_id=1708284457]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Scene Deck/Area2D" unique_id=284741610]
+position = Vector2(102.5, 131.5)
+shape = SubResource("RectangleShape2D_s1aag")
+
+[node name="Main Deck" type="Node2D" parent="." unique_id=2133436518]
+position = Vector2(1194, 651)
+script = ExtResource("2_6t5aa")
+
+[node name="Sprite2D" type="Sprite2D" parent="Main Deck" unique_id=513524264]
+position = Vector2(101.75, 127.75)
+scale = Vector2(204.5, 256.5)
+texture = SubResource("CanvasTexture_t0f46")
+
+[node name="Area2D" type="Area2D" parent="Main Deck" unique_id=449031939]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Main Deck/Area2D" unique_id=1563551182]
+position = Vector2(102.5, 131.5)
+shape = SubResource("RectangleShape2D_s1aag")
+
+[node name="Story Area" type="Node2D" parent="." unique_id=465401350]
+position = Vector2(9, 334)
+
+[node name="HP" type="RichTextLabel" parent="Story Area" unique_id=295276165]
+offset_right = 93.0
+offset_bottom = 142.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 100
+text = "8"
+
+[connection signal="input_event" from="Scene Deck/Area2D" to="Scene Deck" method="_on_area_2d_input_event"]
+[connection signal="input_event" from="Main Deck/Area2D" to="Main Deck" method="_on_area_2d_input_event"]

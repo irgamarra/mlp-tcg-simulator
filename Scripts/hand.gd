@@ -28,3 +28,8 @@ func calculate_card_position(index):
 func animate_card_to_position(card, card_position):
 	var tween = get_tree().create_tween()
 	tween.tween_property(card, "position", card_position, 0.1)
+
+func discard(card):
+	print(card)
+	player_hand.erase(card)
+	update_hand_positions()

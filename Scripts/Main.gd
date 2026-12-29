@@ -8,13 +8,6 @@ var card_database_reference
 func _ready() -> void:
 	turn = 1
 	card_database_reference = preload("res://Scripts/CardDatabase.gd")
-	
-	var card_top = new_card("BP02-U02")
-	var card_bottom = new_card("SD01C-C002")
-	
-	$"Adventure Area/Top/Left".add_child(card_top)
-	$"Adventure Area/Bottom/Left".add_child(card_bottom)
-
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -31,4 +24,6 @@ func new_card(card):
 	new_card.get_node("Visual").texture = texture
 	new_card.get_node("Visual/Harmony").text = str(db_card[0])
 	new_card.get_node("Visual/Power").text = str(db_card[1])
+	new_card.id = card
+	new_card.name = "Card"
 	return new_card

@@ -1,5 +1,6 @@
 extends Node2D
 
+var id: String
 var harmony: int
 var power: int
 var text: String
@@ -19,24 +20,26 @@ func _process(_delta: float) -> void:
 		self.global_position = get_global_mouse_position()
 		
 func _on_area_2d_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
-	if Input.is_action_just_pressed('mouseLeft'):
-		scale = Vector2(0.5,0.5)
-		moving = true
-	if Input.is_action_just_released('mouseLeft'):
-		moving = false
-		if valid_move():
-			original_pos = null
-			$Area2D/CollisionShape2D.disabled = true
-			self.reparent(over_lane)
-			self.position = Vector2(0,0)
-			self.scale = Vector2(1,1)
-		
-		_on_area_2d_mouse_exited()
+	if(get_parent().name == "Hand"):
+		if Input.is_action_just_pressed('mouseLeft'):
+			scale = Vector2(0.5,0.5)
+			moving = true
+		if Input.is_action_just_released('mouseLeft'):
+			moving = false
+			if valid_move():
+				get_parent().discard(self)
+				original_pos = null
+				$Area2D/CollisionShape2D.disabled = true
+				self.reparent(over_lane.get_node("CardSlot"))
+				self.position = Vector2(0,0)
+				self.scale = Vector2(1,1)
+			
+			_on_area_2d_mouse_exited()
 
 func valid_move():
 	if(over_lane == null):
 		return false
-	if(over_lane.get_child_count() > 1):
+	if(over_lane.get_node("CardSlot").get_child_count() > 1):
 		return false
 	return true
 

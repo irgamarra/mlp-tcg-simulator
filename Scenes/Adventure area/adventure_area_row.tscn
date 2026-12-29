@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cew0ikjpu5e16"]
+
+[ext_resource type="PackedScene" uid="uid://kvsgwv2s003w" path="res://Scenes/Adventure area/adventure_area_slot.tscn" id="2_pa2ns"]
+
+[node name="Top" type="Node2D" unique_id=144995632]
+
+[node name="Left" parent="." unique_id=647601679 instance=ExtResource("2_pa2ns")]
+position = Vector2(112, 133)
+
+[node name="Middle" parent="." unique_id=1072998673 instance=ExtResource("2_pa2ns")]
+position = Vector2(371, 143)
+
+[node name="Right" parent="." unique_id=876149459 instance=ExtResource("2_pa2ns")]
+position = Vector2(629, 140)

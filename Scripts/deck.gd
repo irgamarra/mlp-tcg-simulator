@@ -15,7 +15,7 @@ func draw_card(number_of_cards):
 	for n in number_of_cards:
 		var card_drawn = player_deck[0]
 		player_deck.erase(card_drawn)
-		var new_card = $"..".new_card(card_drawn)
+		var new_card = $"../..".new_card(card_drawn)
 		$"../Hand".add_child(new_card)
 		$"../Hand".add_card_to_hand(new_card)
 		if player_deck.size() == 0:
